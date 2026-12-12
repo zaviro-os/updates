@@ -1,53 +1,53 @@
 # Zaviro OS Updates
 
-Public distribution repository for **release artifacts and update metadata only**.
+Public distribution repository for **approved release artifacts and update metadata only**.
 
-The source repository, development branches, internal documentation, implementation details, tests, and security-sensitive material remain private in [`zaviro-os/Zaviro-OS`](https://github.com/zaviro-os/Zaviro-OS).
+The source repository, development branches, implementation details, internal documentation, tests, and security-sensitive material remain private in [zaviro-os/Zaviro-OS](https://github.com/zaviro-os/Zaviro-OS).
 
 ## Publication boundary
 
 This repository may contain only owner-approved distribution material:
 
-- Versioned release artifacts and source archives explicitly approved for public distribution.
-- Release manifests with version, channel, commit identifier, target profile, file size, and SHA-256 digest.
-- `SHA256SUMS` and detached release signatures.
-- CycloneDX SBOMs and in-toto provenance statements for the published artifacts.
-- Public verification instructions and authenticated public signing keys.
-- TUF repository metadata and targets, only after production trust roots, signing roles, hosting, and rotation procedures have been established.
+- Versioned release manifests, checksums, signatures, SBOMs, provenance, and architecture target matrices.
+- Public source archives and packages attached to the distribution release, never development branches or private project files.
+- Authenticated public Minisign keys and TUF metadata. TUF root metadata is not a trust anchor until its bootstrap fingerprint is independently authenticated.
+- No credentials, private keys, internal CI logs, unreleased source trees, test fixtures containing secrets, or owner-only records.
 
-Never publish credentials, private keys, internal CI logs, private project documents, unreleased source trees, development branches, test fixtures containing secrets, or owner-only records.
+The release publisher rejects any path outside its public allowlist. It also checks that `zaviro-os/Zaviro-OS` remains PRIVATE and this repository remains PUBLIC.
+
+## Public update endpoints
+
+Once the owner's offline trust ceremony is complete, the intended endpoints are:
+
+- TUF metadata: [https://zaviro-os.github.io/updates/metadata/](https://zaviro-os.github.io/updates/metadata/)
+- TUF targets: [GitHub distribution assets](https://github.com/zaviro-os/updates/releases/tag/distribution)
+
+Target assets are stored in the fixed `distribution` release. Each uploaded asset is SHA-256-prefixed, matching TUF consistent-snapshot naming. Versioned release manifests, checksums, signatures, SBOM, provenance, and architecture matrix are kept under `releases/<version>/`.
+
+The metadata endpoint is not operational until a valid, signed production `root.json` and all required metadata roles have been provisioned. Do not create placeholder roots.
 
 ## Release verification
 
-A release is not trusted merely because it appears in this repository. Verify the release signature against an independently authenticated public key, verify all SHA-256 digests, and inspect the corresponding manifest, SBOM, and provenance before use.
+A release is not trusted merely because it appears here. Verify the Minisign signature using the independently authenticated public-key fingerprint, verify SHA-256 checksums, validate the manifest, CycloneDX SBOM, SLSA in-toto provenance, and verify TUF metadata against the bootstrap root pinned by the installer.
+
+## Architecture compatibility
+
+The published source distribution declares these targets:
+
+| Target | CPU | Current status |
+|---|---|---|
+| linux-amd64 | x86_64 | Source-compatible; binary not built |
+| linux-i386 | i686 | Legacy source-compatible; binary not built |
+| linux-arm64 | aarch64 | Source-compatible; binary not built |
+| linux-armhf | armv7l | Legacy source-compatible; binary not built |
+
+A source archive is not proof of binary, desktop, AI-runtime, boot, or installer support. Architecture-specific packages are blocked until native or emulated test matrices and owner acceptance pass.
 
 ## Update status
 
-**Automatic installation and automatic operating-system updates are not enabled.** The TUF client remains experimental/staging-only until production metadata, hosting, installer integration, transactional update and rollback, platform acceptance, and independent security review are complete.
+**Automatic installation and automatic operating-system updates are not enabled.** The TUF client remains staging-only until production trust roots, hosting, installer integration, transactional update and rollback, platform acceptance, and independent security review are complete.
 
-No product release or production TUF trust root is published yet. An empty release directory or placeholder trust root must not be treated as a release.
-
-## Directory convention
-
-When the release process is approved, published content will use versioned paths, for example:
-
-```text
-releases/<version>/
-  manifest.json
-  SHA256SUMS
-  SHA256SUMS.minisig
-  *.tar.*
-  sbom.cdx.json
-  provenance.intoto.jsonl
-
-metadata/
-  root.json
-  timestamp.json
-  snapshot.json
-  targets.json
-```
-
-The TUF metadata directory must be populated only with valid, correctly signed production metadata. This example is a layout convention, not a claim that those files currently exist.
+No product release or production TUF trust root is published yet. An empty metadata directory or placeholder trust root must never be treated as a release.
 
 ## Governance
 
