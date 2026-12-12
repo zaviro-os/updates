@@ -20,9 +20,9 @@ The release publisher rejects any path outside its public allowlist. It also che
 Once the owner's offline trust ceremony is complete, the intended endpoints are:
 
 - TUF metadata: [https://zaviro-os.github.io/updates/metadata/](https://zaviro-os.github.io/updates/metadata/)
-- TUF targets: [GitHub distribution assets](https://github.com/zaviro-os/updates/releases/tag/distribution)
+- TUF targets: [GitHub release assets](https://github.com/zaviro-os/updates/releases)
 
-Target assets are stored in the fixed `distribution` release. Each uploaded asset is SHA-256-prefixed, matching TUF consistent-snapshot naming. Versioned release manifests, checksums, signatures, SBOM, provenance, and architecture matrix are kept under `releases/<version>/`.
+Target assets will be stored in the fixed `distribution` release, created with the first approved product release. Each uploaded asset is SHA-256-prefixed, matching TUF consistent-snapshot naming. Versioned release manifests, checksums, signatures, SBOM, provenance, and architecture matrix are kept under `releases/<version>/`.
 
 The metadata endpoint is not operational until a valid, signed production `root.json` and all required metadata roles have been provisioned. Do not create placeholder roots.
 
